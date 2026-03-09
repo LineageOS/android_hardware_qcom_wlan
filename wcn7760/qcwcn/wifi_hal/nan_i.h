@@ -1567,7 +1567,7 @@ typedef struct PACKED
     u32 numRxChainsSupported:4;
     u32 nan_suspension_supported:1;
     u32 nan_instant_mode_supported:1;
-    u32 reserved:7;
+    u32 supportedPeriodicRangingIntervals:7; // Added for periodic ranging support
 } NanCapabilitiesRspMsg, *pNanCapabilitiesRspMsg;
 
 /* SSI cache helpers */
