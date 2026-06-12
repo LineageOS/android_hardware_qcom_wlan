@@ -99,6 +99,10 @@ wifihal_qcom_defaults {
                         "//hardware/qcom/" + bsp_dir + "/wlan/cld80211-lib:libcld80211",
                         "libcrypto",
                     ],
+                }) + select(soong_config_variable("wifi", "libpasn_support"), {
+                    true: ["libpasn"],
+                    false: [],
+                    default: ["libpasn"],
                 }),
             },
             wcn7850: {
