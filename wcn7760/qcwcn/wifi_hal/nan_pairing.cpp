@@ -2659,8 +2659,6 @@ void nan_pairing_set_password(struct nan_pairing_peer_info *peer, u8 *passphrase
                        (const u8 *)peer->sae_password_id,
                        peer->sae_password_id ? os_strlen(peer->sae_password_id) : 0);
     pasn_set_pt(peer->pasn, pt);
-    /* Set passpharse for Pairing Responder to validate PASN auth1 frame*/
-    pasn_set_password(peer->pasn, peer->passphrase);
 }
 
 void nan_pairing_derive_grp_keys(hal_info *info, u8* addr, u8 cipher_caps)
