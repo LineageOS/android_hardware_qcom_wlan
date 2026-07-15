@@ -51,6 +51,7 @@ soong_config_string_variable {
         "wcn3990",
         "wcn7850",
         "wcn7760",
+        "wcn8850",
     ],
 }
 
@@ -81,6 +82,19 @@ wifihal_qcom_defaults {
                 ],
                 shared_libs: [
                     "//hardware/qcom/wlan/wcn7760:libcld80211",
+                    "libcrypto",
+                ] + select(soong_config_variable("qcom_wifi", "libpasn_support"), {
+                    true: ["libpasn"],
+                    false: [],
+                    default: ["libpasn"],
+                }),
+            },
+            wcn8850: {
+                whole_static_libs: [
+                    "//hardware/qcom/wlan/wcn8850:libwifi-hal-qcom",
+                ],
+                shared_libs: [
+                    "//hardware/qcom/wlan/wcn8850:libcld80211",
                     "libcrypto",
                 ] + select(soong_config_variable("qcom_wifi", "libpasn_support"), {
                     true: ["libpasn"],
