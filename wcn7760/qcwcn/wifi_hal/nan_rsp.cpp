@@ -763,16 +763,20 @@ int NanCommand::getNanResponse(transaction_id *id, NanResponseMsg *pRsp)
                        pFwRsp->nan_instant_mode_supported;
             pRsp->body.nan_capabilities.is_suspension_supported = \
                        pFwRsp->nan_suspension_supported;
+            pRsp->body.nan_capabilities.supported_periodic_ranging_intervals = \
+            static_cast<NanPeriodicRangingIntervalMask>(pFwRsp->supportedPeriodicRangingIntervals);
 
             ALOGI("Nan Capabilities: 6g supported: %s, HE supported: %s\n"
                   "supported bw: %d, num_rx_chains_supported: %d\n"
-                  "Instant mode supported: %s suspension supported: %s",
+                  "Instant mode supported: %s suspension supported: %s\n"
+                  "supported periodic ranging intervals: %d",
                   pRsp->body.nan_capabilities.is_6g_supported ? "yes" : "no",
                   pRsp->body.nan_capabilities.is_he_supported ? "yes" : "no",
                   pRsp->body.nan_capabilities.supported_bw,
                   pRsp->body.nan_capabilities.num_rx_chains_supported,
                   pRsp->body.nan_capabilities.is_instant_mode_supported ? "yes" : "no",
-                  pRsp->body.nan_capabilities.is_suspension_supported ? "yes" : "no");
+                  pRsp->body.nan_capabilities.is_suspension_supported ? "yes" : "no",
+                  pRsp->body.nan_capabilities.supported_periodic_ranging_intervals);
 
             break;
         }
