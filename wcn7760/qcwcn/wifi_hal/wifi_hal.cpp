@@ -1219,6 +1219,9 @@ wifi_error init_wifi_vendor_hal_func_table(wifi_hal_fn *fn) {
     fn->wifi_twt_session_resume = wifi_twt_session_resume;
     fn->wifi_enable_sta_channel_for_peer_network =
                                 wifi_enable_sta_channel_for_peer_network;
+    fn->wifi_set_sar_boost_mode = wifi_set_sar_boost_mode;
+    fn->wifi_get_sar_metrics = wifi_get_sar_metrics;
+    fn->wifi_get_current_power_limit = wifi_get_current_power_limit;
 
     return WIFI_SUCCESS;
 }
