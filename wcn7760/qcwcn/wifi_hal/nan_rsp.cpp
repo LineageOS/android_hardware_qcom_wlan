@@ -338,6 +338,8 @@ struct errorCode errorCodeTranslation[] = {
      "NAN is Already enabled"},
     {NAN_STATUS_FOLLOWUP_QUEUE_FULL, NAN_I_STATUS_FOLLOWUP_QUEUE_FULL,
      "Follow-up queue full"},
+    {NAN_STATUS_INTERNAL_FAILURE, NAN_I_STATUS_SVC_SUSPEND_RESUME_FAILURE,
+     "NAN Suspend Resume failure"},
     {NAN_STATUS_INTERNAL_FAILURE, NAN_I_STATUS_IC_MODE_FAIL,
      "Instant Mode failed"},
 
@@ -761,16 +763,20 @@ int NanCommand::getNanResponse(transaction_id *id, NanResponseMsg *pRsp)
                        pFwRsp->nan_instant_mode_supported;
             pRsp->body.nan_capabilities.is_suspension_supported = \
                        pFwRsp->nan_suspension_supported;
+            pRsp->body.nan_capabilities.supported_periodic_ranging_intervals = \
+            static_cast<NanPeriodicRangingIntervalMask>(pFwRsp->supportedPeriodicRangingIntervals);
 
             ALOGI("Nan Capabilities: 6g supported: %s, HE supported: %s\n"
                   "supported bw: %d, num_rx_chains_supported: %d\n"
-                  "Instant mode supported: %s suspension supported: %s",
+                  "Instant mode supported: %s suspension supported: %s\n"
+                  "supported periodic ranging intervals: %d",
                   pRsp->body.nan_capabilities.is_6g_supported ? "yes" : "no",
                   pRsp->body.nan_capabilities.is_he_supported ? "yes" : "no",
                   pRsp->body.nan_capabilities.supported_bw,
                   pRsp->body.nan_capabilities.num_rx_chains_supported,
                   pRsp->body.nan_capabilities.is_instant_mode_supported ? "yes" : "no",
-                  pRsp->body.nan_capabilities.is_suspension_supported ? "yes" : "no");
+                  pRsp->body.nan_capabilities.is_suspension_supported ? "yes" : "no",
+                  pRsp->body.nan_capabilities.supported_periodic_ranging_intervals);
 
             break;
         }
